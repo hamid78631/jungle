@@ -1,11 +1,11 @@
 .lmj-shopping-list {
-	width: 100%;
+  flex: 1;
+  overflow-y: auto;
 }
 
-.lmj-plant-list {
-	list-style-type: none;
-	padding: 32px;
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
+.lmj-plant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+  padding: 20px 32px 48px;
 }

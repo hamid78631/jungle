@@ -1,8 +1,7 @@
 import Sun from '../assets/sun.svg'
 import Water from '../assets/water.svg'
+import { useToast } from './ToastContext'
 
-// Ici, il s'agit d'une manière de faire.
-//Vous auriez aussi pu utiliser une fonction qui retourne l'élément souhaité, ou bien faire directement des conditions
 const quantityLabel = {
 	1: 'peu',
 	2: 'modérément',
@@ -10,27 +9,33 @@ const quantityLabel = {
 }
 
 function CareScale({ scaleValue, careType }) {
+	const showToast = useToast()
 	const range = [1, 2, 3]
-	const scaleType =
-		careType === 'light' ? (
-			<img src={Sun} alt='sun-icon' />
-		) : (
-			<img src={Water} alt='water-icon' />
+	const icon = careType === 'light' ? Sun : Water
+
+	function handleClick(e) {
+		e.stopPropagation()
+		const label = careType === 'light' ? 'de lumière' : "d'arrosage"
+		showToast(
+			`Cette plante requiert ${quantityLabel[scaleValue]} ${label}`,
+			'info'
 		)
+	}
 
 	return (
 		<div
-			onClick={() =>
-				alert(
-					`Cette plante requiert ${quantityLabel[scaleValue]} ${
-						careType === 'light' ? 'de lumière' : "d'arrosage"
-					}`
-				)
-			}
+			className='lmj-care-scale'
+			title={`${careType === 'light' ? 'Lumière' : 'Arrosage'} : ${quantityLabel[scaleValue]}`}
+			onClick={handleClick}
 		>
 			{range.map((rangeElem) =>
 				scaleValue >= rangeElem ? (
-					<span key={rangeElem.toString()}>{scaleType}</span>
+					<img
+						key={rangeElem}
+						src={icon}
+						alt={careType === 'light' ? 'soleil' : 'eau'}
+						className='lmj-care-icon'
+					/>
 				) : null
 			)}
 		</div>

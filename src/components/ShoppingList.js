@@ -27,6 +27,10 @@ function ShoppingList({ cart, updateCart }) {
 		}
 	}
 
+	const filteredPlants = plantList.filter(
+		({ category }) => !activeCategory || activeCategory === category
+	)
+
 	return (
 		<div className='lmj-shopping-list'>
 			<Categories
@@ -34,23 +38,19 @@ function ShoppingList({ cart, updateCart }) {
 				setActiveCategory={setActiveCategory}
 				activeCategory={activeCategory}
 			/>
-
-			<ul className='lmj-plant-list'>
-				{plantList.map(({ id, cover, name, water, light, price, category }) =>
-					!activeCategory || activeCategory === category ? (
-						<div key={id}>
-							<PlantItem
-								cover={cover}
-								name={name}
-								water={water}
-								light={light}
-								price={price}
-							/>
-							<button onClick={() => addToCart(name, price)}>Ajouter</button>
-						</div>
-					) : null
-				)}
-			</ul>
+			<div className='lmj-plant-grid'>
+				{filteredPlants.map(({ id, cover, name, water, light, price }) => (
+					<PlantItem
+						key={id}
+						cover={cover}
+						name={name}
+						water={water}
+						light={light}
+						price={price}
+						onAdd={() => addToCart(name, price)}
+					/>
+				))}
+			</div>
 		</div>
 	)
 }

@@ -1,21 +1,23 @@
-import '../styles/Categories.css'
+import '../styles/Categorie.css'
 
 function Categories({ setActiveCategory, categories, activeCategory }) {
 	return (
 		<div className='lmj-categories'>
-			<select
-				value={activeCategory}
-				onChange={(e) => setActiveCategory(e.target.value)}
-				className='lmj-categories-select'
+			<button
+				className={`lmj-category-pill${activeCategory === '' ? ' active' : ''}`}
+				onClick={() => setActiveCategory('')}
 			>
-				<option value=''>---</option>
-				{categories.map((cat) => (
-					<option key={cat} value={cat}>
-						{cat}
-					</option>
-				))}
-			</select>
-			<button onClick={() => setActiveCategory('')}>Réinitialiser</button>
+				Toutes
+			</button>
+			{categories.map((cat) => (
+				<button
+					key={cat}
+					className={`lmj-category-pill${activeCategory === cat ? ' active' : ''}`}
+					onClick={() => setActiveCategory(cat)}
+				>
+					{cat}
+				</button>
+			))}
 		</div>
 	)
 }

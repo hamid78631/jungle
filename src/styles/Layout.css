@@ -1,4 +1,6 @@
 .lmj-layout-inner {
-	display: flex;
-	flex-direction: row;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  min-height: calc(100vh - 94px - 160px);
 }

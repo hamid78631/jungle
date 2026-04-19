@@ -1,8 +1,32 @@
 .lmj-categories {
-	text-align: center;
-	padding-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 28px 32px 16px;
 }
 
-.lmj-categories-select {
-	margin-right: 15px;
+.lmj-category-pill {
+  padding: 8px 22px;
+  border: 2px solid var(--green-light);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--green-main);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  text-transform: capitalize;
+}
+
+.lmj-category-pill:hover {
+  background: var(--green-pale);
+  border-color: var(--green-main);
+}
+
+.lmj-category-pill.active {
+  background: var(--green-main);
+  border-color: var(--green-main);
+  color: white;
+  box-shadow: 0 4px 14px rgba(45, 106, 79, 0.35);
 }

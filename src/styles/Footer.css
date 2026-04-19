@@ -1,14 +1,73 @@
 .lmj-footer {
-	color: black;
-	padding: 32px;
-	border-top: solid 3px black;
-	display: flex;
-	justify-content: flex-start;
-	flex-direction: column;
-	align-items: center;
-	font-weight: 500;
+  background: var(--green-dark);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
 }
 
-.lmj-footer-elem {
-	margin-bottom: 10px;
+.lmj-footer-tagline {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--green-pale);
+  letter-spacing: 0.2px;
+}
+
+.lmj-footer-email-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.lmj-footer-email-icon {
+  height: 20px;
+  width: 20px;
+}
+
+.lmj-footer-input-wrap {
+  display: flex;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+.lmj-footer-input {
+  padding: 13px 20px;
+  border: none;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  width: 280px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text-dark);
+}
+
+.lmj-footer-input::placeholder {
+  color: var(--text-gray);
+}
+
+.lmj-footer-submit {
+  padding: 13px 22px;
+  background: var(--green-light);
+  border: none;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.2px;
+}
+
+.lmj-footer-submit:hover {
+  background: var(--green-main);
+}
+
+.lmj-footer-copy {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.3);
 }
